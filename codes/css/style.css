@@ -189,7 +189,7 @@ body {
   font-weight: var(--weight-regular);
   line-height: var(--lineHeight-5);
   overflow: hidden;
-  height: 300vh;
+  min-height: 100vh;
 }
 
 body.loaded { overflow: overlay; }
@@ -1172,7 +1172,7 @@ body.nav-active { overflow: hidden; }
   #RESERVATION
 \*-----------------------------------*/
 
-.reservation-form { margin-block-start: -270px; }
+.reservation-form { margin-block-start: 0; }
 
 .form-text { margin-block-end: 40px; }
 
@@ -1714,12 +1714,6 @@ textarea.input-field {
     column-gap: 20px;
   }
 
-  .reservation .input-wrapper:nth-child(4) {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-
-
   /**
    * FOOTER
    */
@@ -1871,10 +1865,7 @@ textarea.input-field {
    * RESERVATION
    */
 
-  .reservation-form {
-    display: grid;
-    grid-template-columns: 1fr 0.5fr;
-  }
+  .reservation-form { display: block; }
 
 
 
@@ -2197,52 +2188,61 @@ textarea.input-field {
 }
 
 
-/* Easter popup styles */
-.easter-popup-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.6);
-  display: grid;
-  place-items: center;
-  z-index: 2000;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 240ms ease, visibility 240ms ease;
-}
-.easter-popup-overlay.active {
-  opacity: 1;
-  visibility: visible;
-}
-.easter-popup {
-  background: #111;
-  border: 4px solid #399231;
-  padding: 12px;
-  border-radius: 12px;
-  max-width: calc(100% - 40px);
-  max-height: calc(100% - 80px);
-  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
-  display: grid;
-  gap: 8px;
-  align-items: center;
-}
-.easter-popup img {
-  display: block;
-  max-width: 680px;
-  width: 90vw;
-  height: auto;
-  border-radius: 8px;
-}
-.easter-popup-close {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  background: transparent;
-  color: #fadd00;
-  font-size: 28px;
-  line-height: 1;
-  border-radius: 6px;
-  border: 2px solid #399231;
-  padding: 4px 8px;
-  cursor: pointer;
+.catering-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
 }
 
+.catering-grid li:last-child {
+  grid-column: auto !important;
+  width: 100% !important;
+}
+
+.catering-card {
+  height: 100%;
+  padding: 32px 24px;
+  background-color: var(--eerie-black-3);
+  border: 1px solid var(--white-alpha-10);
+}
+
+.catering-card .title-4 {
+  margin-block-end: 14px;
+}
+
+.catering-card p {
+  color: var(--quick-silver);
+}
+
+.reservation-form {
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.event-enquiry-form .form-label {
+  display: block;
+  color: var(--quick-silver);
+  font-size: var(--fontSize-label-1);
+}
+
+.event-enquiry-form .input-wrapper {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 20px;
+}
+
+.event-enquiry-form .form-label .input-field {
+  margin-block: 8px 20px;
+}
+
+.event-enquiry-form .form-note {
+  margin-block-start: 20px;
+  color: var(--quick-silver);
+  font-size: var(--fontSize-label-1);
+}
+
+@media (max-width: 575px) {
+  .catering-grid,
+  .event-enquiry-form .input-wrapper {
+    grid-template-columns: 1fr;
+  }
+}

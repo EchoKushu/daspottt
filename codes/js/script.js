@@ -170,78 +170,25 @@ window.addEventListener("mousemove", function (event) {
 });
 
 
-/*
-  Easter popup: show once per session when scrolled down 100px
-*/
-const easterOverlay = document.querySelector('.easter-popup-overlay');
-const easterCloseBtn = document.querySelector('.easter-popup-close');
-const EASTER_KEY = 'easterShown';
+const eventEnquiryForm = document.querySelector("#event-enquiry-form");
 
-// detect whether a storage type is available (may be blocked on some devices)
-function storageAvailable(type) {
-  try {
-    var storage = window[type];
-    var x = '__storage_test__';
-    storage.setItem(x, x);
-    storage.removeItem(x);
-    return true;
-  } catch (e) {
-    return false;
-  }
-}
+eventEnquiryForm.addEventListener("submit", function (event) {
+  event.preventDefault();
 
-if (easterOverlay && easterCloseBtn) {
-  // choose sessionStorage if available, else localStorage, else fallback to in-memory
-  let storage = null;
-  if (storageAvailable('sessionStorage')) {
-    storage = sessionStorage;
-  } else if (storageAvailable('localStorage')) {
-    storage = localStorage;
-  }
+  const formData = new FormData(eventEnquiryForm);
+  const enquiry = [
+    `Name: ${formData.get("name")}`,
+    `Email: ${formData.get("email")}`,
+    `Phone: ${formData.get("phone") || "Not provided"}`,
+    `Event type: ${formData.get("event_type")}`,
+    `Event date: ${formData.get("event_date")}`,
+    `Approximate guests: ${formData.get("guest_count")}`,
+    "",
+    "Event details:",
+    formData.get("details")
+  ].join("\n");
+  const subject = encodeURIComponent(`Da Spottt event enquiry: ${formData.get("event_type")}`);
+  const body = encodeURIComponent(enquiry);
 
-  let inMemoryShown = false; // fallback when storage is unavailable
-
-  const isAlreadyShown = () => {
-    if (storage) {
-      try { return storage.getItem(EASTER_KEY) === '1'; } catch (e) { return false; }
-    }
-    return inMemoryShown === true;
-  };
-
-  const markShown = () => {
-    if (storage) {
-      try { storage.setItem(EASTER_KEY, '1'); } catch (e) { /* ignore */ }
-    } else {
-      inMemoryShown = true;
-    }
-  };
-
-  const showPopup = () => {
-    // if already shown in this session (or via fallback), don't show again
-    if (isAlreadyShown()) return;
-
-    if (window.scrollY >= 100) {
-      easterOverlay.classList.add('active');
-      easterOverlay.setAttribute('aria-hidden', 'false');
-      markShown();
-    }
-  };
-
-  // run on scroll and on load (in case user loads page already scrolled)
-  window.addEventListener('scroll', showPopup, { passive: true });
-  window.addEventListener('load', showPopup);
-
-  // allow user to close manually
-  easterCloseBtn.addEventListener('click', function (e) {
-    easterOverlay.classList.remove('active');
-    easterOverlay.setAttribute('aria-hidden', 'true');
-  });
-
-  // clicking overlay (outside popup) closes it
-  easterOverlay.addEventListener('click', function (e) {
-    if (e.target === easterOverlay) {
-      easterOverlay.classList.remove('active');
-      easterOverlay.setAttribute('aria-hidden', 'true');
-    }
-  });
-}
+  window.location.href = `mailto:daspotttreading@gmail.com?subject=${subject}&body=${body}`;
+});
